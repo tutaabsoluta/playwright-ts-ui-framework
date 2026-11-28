@@ -129,6 +129,7 @@ Specs marked 🔥 are part of the `@smoke` set; every spec is part of `@regressi
 | **Auth**     | `auth-001`        | Register a new user through the UI               | "Enter Account Information" form visible; `Account Created!` shown               |
 |              | `auth-002` 🔥     | Log in with valid credentials                    | "Logged in as" shows the user's name                                             |
 |              | `auth-003`        | Log in with invalid credentials                  | Error `Your email or password is incorrect!` shown                               |
+|              | `auth-004`        | Log out                                          | Back on `/login`; "Logged in as" and Logout gone; Signup / Login link visible    |
 | **Products** | `products-001` 🔥 | View all products                                | Product grid not empty; first card shows image, name, price and Add to cart      |
 |              | `products-002`    | View product details                             | `Blue Top`, `Category: Women > Tops`, `Rs. 500`, `Availability: In Stock`        |
 |              | `products-003`    | Search for a product                             | Searching `shirt` returns results containing "shirt"                             |
@@ -224,4 +225,4 @@ On CI the config enables `forbidOnly`, 2 retries, and traces on the first retry.
 
 - A `Dockerfile` to run the suite locally in the same Playwright image CI uses.
 - Upgrade to Playwright ≥ 1.62 (CI image tag included) to use the latest `allure-playwright`.
-- More flows: logout, duplicate email signup, contact form, invoice download.
+- More flows: duplicate email signup, contact form, invoice download.

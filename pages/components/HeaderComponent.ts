@@ -6,6 +6,7 @@ export class HeaderComponent {
     public readonly cartLink: Locator;
     public readonly signupLoginLink: Locator;
     public readonly loggedInAs: Locator;
+    public readonly logoutLink: Locator;
 
     constructor(private readonly page: Page) {
         const header = page.locator('header');
@@ -15,6 +16,12 @@ export class HeaderComponent {
         this.cartLink = header.getByRole('link', { name: 'Cart' });
         this.signupLoginLink = header.locator('[href="/login"]');
         this.loggedInAs = header.locator('li').filter({ hasText: 'Logged in as' });
+        this.logoutLink = header.locator('[href="/logout"]');
+    }
+
+    async logout() {
+        await this.logoutLink.click();
+        await this.page.waitForURL(/\/login/, { waitUntil: 'domcontentloaded' });
     }
 
     async goToProducts() {
