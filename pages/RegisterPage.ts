@@ -5,6 +5,7 @@ export class RegisterPage extends BasePage {
     public readonly signupNameTextbox: Locator;
     public readonly signupEmailTextbox: Locator;
     public readonly signupButton: Locator;
+    public readonly signupError: Locator;
 
     public readonly signUpPageHeader: Locator;
     public readonly titleRadio: Locator;
@@ -33,6 +34,7 @@ export class RegisterPage extends BasePage {
         this.signupNameTextbox = page.locator('[data-qa="signup-name"]');
         this.signupEmailTextbox = page.locator('[data-qa="signup-email"]');
         this.signupButton = page.locator('[data-qa="signup-button"]');
+        this.signupError = page.locator('.signup-form').getByText('Email Address already exist!');
 
         this.signUpPageHeader = page.getByText('Enter Account Information');
         this.titleRadio = page.locator('#id_gender1');
