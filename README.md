@@ -66,13 +66,15 @@ End-to-end UI automation framework for [automationexercise.com](https://automati
 │   ├── CartPage.ts             # cart rows, quantities, Proceed To Checkout
 │   ├── CheckoutPage.ts         # address details, order review, comment, Place Order
 │   ├── PaymentPage.ts          # card form, Pay and Confirm Order
-│   └── OrderPlacedPage.ts      # order confirmation
+│   ├── OrderPlacedPage.ts      # order confirmation
+│   └── ContactUsPage.ts        # contact form, file upload, confirm dialog
 ├── tests/
 │   ├── api/                    # browserless, runs in the `api` project
 │   ├── auth/
 │   ├── products/
 │   ├── cart/
-│   └── checkout/
+│   ├── checkout/
+│   └── contact/
 ├── allurerc.mjs                # Allure report name, grouping and history
 ├── eslint.config.mjs
 └── .github/
@@ -141,6 +143,7 @@ Specs marked 🔥 are part of the `@smoke` set; every spec is part of `@regressi
 | **Checkout** | `checkout-001`    | Proceed to checkout                              | URL `/checkout`; Address Details, Review Your Order and delivery address visible |
 |              | `checkout-002` 🔥 | Place an order and pay                           | URL `/payment_done/...`; `Order Placed!` shown                                   |
 |              | `checkout-003`    | Order confirmation page                          | `Order Placed!`, confirmation message, Download Invoice and Continue visible     |
+| **Contact**  | `contact-001`     | Submit the contact form with a file attached     | Confirm dialog accepted; success message and Home button shown                   |
 
 ### API (`api` project, no browser)
 
@@ -212,7 +215,7 @@ The workflow in [.github/workflows/playwright.yml](.github/workflows/playwright.
 - **Container**: jobs run in the official `mcr.microsoft.com/playwright` image, which already contains the browsers and their system dependencies. Its tag must match the `@playwright/test` version in `package-lock.json`.
 - **Install job**: runs `npm ci` once and caches `node_modules` (keyed on `package-lock.json`). The other jobs only restore that cache.
 - **Quality job**: Prettier check, ESLint and `tsc --noEmit`. The test jobs only start if it passes.
-- **Matrix**: one job per suite (`api`, `auth`, `cart`, `checkout`, `products`), filtered by the tag above, with 2 workers. At most 2 suites run at the same time (`max-parallel: 2`), because the site answers "queue full" (503) when too many sessions hit it at once. UI suites run on all three browsers. `fail-fast` is off, so one failing suite doesn't cancel the others.
+- **Matrix**: one job per suite (`api`, `auth`, `cart`, `checkout`, `contact`, `products`), filtered by the tag above, with 2 workers. At most 2 suites run at the same time (`max-parallel: 2`), because the site answers "queue full" (503) when too many sessions hit it at once. UI suites run on all three browsers. `fail-fast` is off, so one failing suite doesn't cancel the others.
 - **Reports**: each job uploads its Playwright HTML report as `playwright-report-<suite>` (kept for 30 days) and its raw Allure results as `allure-results-<suite>`.
 - **Allure on GitHub Pages**: on every run on `main`/`master` (pushes, nightly and manual runs; not pull requests), the `allure-report` job merges the results of all suites into one Allure report, and `deploy-report` publishes it to [GitHub Pages](https://tutaabsoluta.github.io/playwright-ts-ui-framework/). It runs even when tests fail. The Allure history is kept in the Actions cache, so the report shows trends, retries and flaky tests across runs. Failed tests include a screenshot, a video and, on retries, the Playwright trace.
 
@@ -226,4 +229,4 @@ On CI the config enables `forbidOnly`, 2 retries, and traces on the first retry.
 
 - A `Dockerfile` to run the suite locally in the same Playwright image CI uses.
 - Upgrade to Playwright ≥ 1.62 (CI image tag included) to use the latest `allure-playwright`.
-- More flows: contact form, invoice download.
+- More flows: invoice download.

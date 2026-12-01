@@ -13,7 +13,7 @@ on:
       suite:
         description: Test suite to run
         type: choice
-        options: [all, api, auth, cart, checkout, products]
+        options: [all, api, auth, cart, checkout, contact, products]
         default: all
       tag:
         description: Test set to run
@@ -82,7 +82,7 @@ jobs:
       max-parallel: 2
       matrix:
         # Push/PR/nightly and manual "all" run every suite; a manual run can pick a single one
-        suite: ${{ fromJSON((github.event_name != 'workflow_dispatch' || inputs.suite == 'all') && '["api","auth","cart","checkout","products"]' || format('["{0}"]', inputs.suite)) }}
+        suite: ${{ fromJSON((github.event_name != 'workflow_dispatch' || inputs.suite == 'all') && '["api","auth","cart","checkout","contact","products"]' || format('["{0}"]', inputs.suite)) }}
     steps:
       - uses: actions/checkout@v7
       - name: Restore node_modules

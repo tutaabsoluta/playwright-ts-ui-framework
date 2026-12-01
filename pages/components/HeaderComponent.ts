@@ -7,6 +7,7 @@ export class HeaderComponent {
     public readonly signupLoginLink: Locator;
     public readonly loggedInAs: Locator;
     public readonly logoutLink: Locator;
+    public readonly contactUsLink: Locator;
 
     constructor(private readonly page: Page) {
         const header = page.locator('header');
@@ -17,6 +18,12 @@ export class HeaderComponent {
         this.signupLoginLink = header.locator('[href="/login"]');
         this.loggedInAs = header.locator('li').filter({ hasText: 'Logged in as' });
         this.logoutLink = header.locator('[href="/logout"]');
+        this.contactUsLink = header.locator('[href="/contact_us"]');
+    }
+
+    async goToContactUs() {
+        await this.contactUsLink.click();
+        await this.page.waitForURL(/\/contact_us/, { waitUntil: 'domcontentloaded' });
     }
 
     async logout() {
