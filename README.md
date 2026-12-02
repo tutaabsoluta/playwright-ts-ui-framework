@@ -143,6 +143,7 @@ Specs marked 🔥 are part of the `@smoke` set; every spec is part of `@regressi
 | **Checkout** | `checkout-001`    | Proceed to checkout                              | URL `/checkout`; Address Details, Review Your Order and delivery address visible |
 |              | `checkout-002` 🔥 | Place an order and pay                           | URL `/payment_done/...`; `Order Placed!` shown                                   |
 |              | `checkout-003`    | Order confirmation page                          | `Order Placed!`, confirmation message, Download Invoice and Continue visible     |
+|              | `checkout-004`    | Download the invoice after placing an order      | `invoice.txt` downloaded; contains the user's full name and the order amount     |
 | **Contact**  | `contact-001`     | Submit the contact form with a file attached     | Confirm dialog accepted; success message and Home button shown                   |
 
 ### API (`api` project, no browser)
@@ -229,4 +230,4 @@ On CI the config enables `forbidOnly`, 2 retries, and traces on the first retry.
 
 - A `Dockerfile` to run the suite locally in the same Playwright image CI uses.
 - Upgrade to Playwright ≥ 1.62 (CI image tag included) to use the latest `allure-playwright`.
-- More flows: invoice download.
+- More flows: product reviews, subscription, category and brand filters.
