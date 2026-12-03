@@ -55,9 +55,10 @@ End-to-end UI automation framework for [automationexercise.com](https://automati
 │   ├── users.fixture.ts        # newUser, testUser, loggedInUser
 │   └── api.fixture.ts          # api (AutomationExerciseApi)
 ├── pages/
-│   ├── BasePage.ts             # header, navigate(), wait for page scripts after navigation
+│   ├── BasePage.ts             # header, footer, navigate(), wait for page scripts after navigation
 │   ├── components/
-│   │   ├── HeaderComponent.ts  # nav links, "Logged in as", goToProducts/goToCart/goToSignupLogin
+│   │   ├── HeaderComponent.ts  # nav links, "Logged in as", logout, goTo* navigation
+│   │   ├── FooterComponent.ts  # newsletter subscription
 │   │   └── CartModalComponent.ts # "Added!" modal: Continue Shopping / View Cart
 │   ├── LoginPage.ts            # login form and error
 │   ├── RegisterPage.ts         # signup form, account information form, "Account Created!"
@@ -97,7 +98,7 @@ UUIDAdapter ──► UserFactory ──► User ──► UserService (API) ─
    - `loginPage`, `productsPage`, `cartPage`, … → one fixture per page object.
    - `api` → typed client for the site's API, used by the API tests.
    - `base.fixture` → blocks ad requests that otherwise make clicks flaky.
-4. **Page objects** extend `BasePage`, expose `public readonly` locators and action methods, and share the `header` component. Navigation methods wait until the new page's scripts are loaded, because many buttons on the site only get their click handlers at the end of the page. Assertions stay in the specs.
+4. **Page objects** extend `BasePage`, expose `public readonly` locators and action methods, and share the `header` and `footer` components. Navigation methods wait until the new page's scripts are loaded, because many buttons on the site only get their click handlers at the end of the page. Assertions stay in the specs.
 5. **Specs** import `test` and `expect` from `fixtures` and request only the fixtures they need:
 
 ```ts
@@ -145,6 +146,7 @@ Specs marked 🔥 are part of the `@smoke` set; every spec is part of `@regressi
 |              | `checkout-003`    | Order confirmation page                          | `Order Placed!`, confirmation message, Download Invoice and Continue visible     |
 |              | `checkout-004`    | Download the invoice after placing an order      | `invoice.txt` downloaded; contains the user's full name and the order amount     |
 | **Contact**  | `contact-001`     | Submit the contact form with a file attached     | Confirm dialog accepted; success message and Home button shown                   |
+|              | `contact-002`     | Subscribe to the newsletter from the footer      | `You have been successfully subscribed!` shown                                   |
 
 ### API (`api` project, no browser)
 
@@ -230,4 +232,4 @@ On CI the config enables `forbidOnly`, 2 retries, and traces on the first retry.
 
 - A `Dockerfile` to run the suite locally in the same Playwright image CI uses.
 - Upgrade to Playwright ≥ 1.62 (CI image tag included) to use the latest `allure-playwright`.
-- More flows: product reviews, subscription, category and brand filters.
+- More flows: product reviews, category and brand filters.

@@ -1,11 +1,14 @@
 import { Page } from '@playwright/test';
+import { FooterComponent } from './components/FooterComponent';
 import { HeaderComponent } from './components/HeaderComponent';
 
 export abstract class BasePage {
     public readonly header: HeaderComponent;
+    public readonly footer: FooterComponent;
 
     constructor(protected readonly page: Page) {
         this.header = new HeaderComponent(page);
+        this.footer = new FooterComponent(page);
     }
 
     async navigate(url: string) {
