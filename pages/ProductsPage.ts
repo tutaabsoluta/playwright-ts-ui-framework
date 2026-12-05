@@ -7,6 +7,8 @@ export class ProductsPage extends BasePage {
     public readonly searchInput: Locator;
     public readonly searchButton: Locator;
     public readonly cartModal: CartModalComponent;
+    /** Title above the product grid: "All Products", "Brand - Polo Products", "Searched Products"… */
+    public readonly gridTitle: Locator;
 
     constructor(page: Page) {
         super(page);
@@ -15,6 +17,22 @@ export class ProductsPage extends BasePage {
         this.searchInput = page.locator('#search_product');
         this.searchButton = page.locator('#submit_search');
         this.cartModal = new CartModalComponent(page);
+        this.gridTitle = page.locator('.features_items h2.title');
+    }
+
+    brandLink(brand: string): Locator {
+        return this.page.locator(`.brands-name a[href="/brand_products/${brand}"]`);
+    }
+
+    /** Number of products the sidebar shows next to the brand, e.g. "(6)". */
+    async brandProductCount(brand: string): Promise<number> {
+        const count = await this.brandLink(brand).locator('span').innerText();
+        return Number(count.replace(/\D/g, ''));
+    }
+
+    async filterByBrand(brand: string) {
+        await this.brandLink(brand).click();
+        await this.waitForPage(new RegExp(`/brand_products/${brand}$`));
     }
 
     productCard(index: number) {
