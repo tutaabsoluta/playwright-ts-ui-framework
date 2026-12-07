@@ -138,6 +138,7 @@ Specs marked 🔥 are part of the `@smoke` set; every spec is part of `@regressi
 |              | `products-002`    | View product details                             | `Blue Top`, `Category: Women > Tops`, `Rs. 500`, `Availability: In Stock`        |
 |              | `products-003`    | Search for a product                             | Searching `shirt` returns results containing "shirt"                             |
 |              | `products-004`    | Filter products by brand                         | `Brand - Polo Products` title; product count matches the sidebar count           |
+|              | `products-005`    | Filter products by category                      | `Women - Dress Products` title; products listed with Add to cart                 |
 | **Cart**     | `cart-001` 🔥     | Add a product to the cart                        | "Added!" modal visible                                                           |
 |              | `cart-002`        | View the cart                                    | Empty-cart message hidden; row of the added product visible                      |
 |              | `cart-003`        | Set quantity on the product page and add to cart | Cart row shows the selected quantity                                             |
@@ -233,4 +234,4 @@ On CI the config enables `forbidOnly`, 2 retries, and traces on the first retry.
 
 - A `Dockerfile` to run the suite locally in the same Playwright image CI uses.
 - Upgrade to Playwright ≥ 1.62 (CI image tag included) to use the latest `allure-playwright`.
-- More flows: product reviews, category filter.
+- More flows: product reviews.

@@ -30,6 +30,13 @@ export class ProductsPage extends BasePage {
         return Number(count.replace(/\D/g, ''));
     }
 
+    /** Expands a top-level category (Women, Men, Kids) and clicks one of its sub-categories. */
+    async filterByCategory(category: string, subCategory: string) {
+        await this.page.locator('.category-products').getByRole('link', { name: category }).click();
+        await this.page.locator(`#${category}`).getByRole('link', { name: subCategory }).click();
+        await this.waitForPage(/\/category_products\/\d+$/);
+    }
+
     async filterByBrand(brand: string) {
         await this.brandLink(brand).click();
         await this.waitForPage(new RegExp(`/brand_products/${brand}$`));
