@@ -78,6 +78,7 @@ End-to-end UI automation framework for [automationexercise.com](https://automati
 │   └── contact/
 ├── allurerc.mjs                # Allure report name, grouping and history
 ├── eslint.config.mjs
+├── Dockerfile                  # run the suite in the same Playwright image CI uses
 └── .github/
     ├── workflows/playwright.yml # CI pipeline
     └── dependabot.yml          # weekly dependency update PRs
@@ -195,6 +196,17 @@ npm run allure:generate                    # build the Allure report from allure
 npm run allure:open                        # serve the generated Allure report
 ```
 
+### Running in Docker
+
+The [Dockerfile](Dockerfile) uses the same Playwright image as CI, so nothing needs to be installed locally except Docker:
+
+```bash
+docker build -t playwright-ui-framework .
+docker run --rm playwright-ui-framework                                 # all tests on Chromium, 2 workers
+docker run --rm playwright-ui-framework --project=firefox --grep @smoke # any Playwright arguments
+docker run --rm -v "$(pwd)/playwright-report:/app/playwright-report" playwright-ui-framework   # keep the HTML report
+```
+
 ### Code quality
 
 ```bash
@@ -233,6 +245,5 @@ On CI the config enables `forbidOnly`, 2 retries, and traces on the first retry.
 
 ## Roadmap
 
-- A `Dockerfile` to run the suite locally in the same Playwright image CI uses.
 - Upgrade to Playwright ≥ 1.62 (CI image tag included) to use the latest `allure-playwright`.
 - More flows: view the order history, change the account's address.
