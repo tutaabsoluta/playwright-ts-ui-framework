@@ -68,7 +68,8 @@ End-to-end UI automation framework for [automationexercise.com](https://automati
 │   ├── CheckoutPage.ts         # address details, order review, comment, Place Order
 │   ├── PaymentPage.ts          # card form, Pay and Confirm Order
 │   ├── OrderPlacedPage.ts      # order confirmation
-│   └── ContactUsPage.ts        # contact form, file upload, confirm dialog
+│   ├── ContactUsPage.ts        # contact form, file upload, confirm dialog
+│   └── HomePage.ts             # recommended items carousel
 ├── tests/
 │   ├── api/                    # browserless, runs in the `api` project
 │   ├── auth/
@@ -145,6 +146,7 @@ Specs marked 🔥 are part of the `@smoke` set; every spec is part of `@regressi
 |              | `cart-002`        | View the cart                                    | Empty-cart message hidden; row of the added product visible                      |
 |              | `cart-003`        | Set quantity on the product page and add to cart | Cart row shows the selected quantity                                             |
 |              | `cart-004`        | Remove a product from the cart                   | Product row removed; empty-cart message shown                                    |
+|              | `cart-005`        | Add a product from the Recommended items         | Product row of the recommended product visible in the cart                       |
 | **Checkout** | `checkout-001`    | Proceed to checkout                              | URL `/checkout`; Address Details, Review Your Order and delivery address visible |
 |              | `checkout-002` 🔥 | Place an order and pay                           | URL `/payment_done/...`; `Order Placed!` shown                                   |
 |              | `checkout-003`    | Order confirmation page                          | `Order Placed!`, confirmation message, Download Invoice and Continue visible     |
@@ -246,4 +248,4 @@ On CI the config enables `forbidOnly`, 2 retries, and traces on the first retry.
 ## Roadmap
 
 - Upgrade to Playwright ≥ 1.62 (CI image tag included) to use the latest `allure-playwright`.
-- More flows: view the order history, change the account's address.
+- More flows from the site's own list of 26 test cases ([/test_cases](https://automationexercise.com/test_cases)): register while checking out (14, 15), search and verify the cart after login (20), the Test Cases page (7), and scroll up/down (25, 26).
