@@ -10,6 +10,9 @@ test.describe('Checkout', { tag: '@regression' }, () => {
         orderPlacedPage,
         loggedInUser,
     }) => {
+        // Full purchase flow (login, cart, checkout, payment): ~15 s locally, about twice that on CI
+        test.slow();
+
         await productsPage.header.goToProducts();
         await productsPage.addProductToCart(0);
         await productsPage.cartModal.viewCart();
