@@ -1,6 +1,7 @@
 import { test as base } from './base.fixture';
 import { LoginPage } from '../pages/LoginPage';
 import { HomePage } from '../pages/HomePage';
+import { TestCasesPage } from '../pages/TestCasesPage';
 import { RegisterPage } from '../pages/RegisterPage';
 import { ProductsPage } from '../pages/ProductsPage';
 import { ProductDetailsPage } from '../pages/ProductDetailsPage';
@@ -13,6 +14,7 @@ import { ContactUsPage } from '../pages/ContactUsPage';
 type Pages = {
     loginPage: LoginPage;
     homePage: HomePage;
+    testCasesPage: TestCasesPage;
     registerPage: RegisterPage;
     productsPage: ProductsPage;
     productDetailsPage: ProductDetailsPage;
@@ -29,6 +31,9 @@ export const test = base.extend<Pages>({
     },
     homePage: async ({ page }, use) => {
         await use(new HomePage(page));
+    },
+    testCasesPage: async ({ page }, use) => {
+        await use(new TestCasesPage(page));
     },
     registerPage: async ({ page }, use) => {
         await use(new RegisterPage(page));

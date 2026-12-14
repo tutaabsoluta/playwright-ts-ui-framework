@@ -69,14 +69,16 @@ End-to-end UI automation framework for [automationexercise.com](https://automati
 │   ├── PaymentPage.ts          # card form, Pay and Confirm Order
 │   ├── OrderPlacedPage.ts      # order confirmation
 │   ├── ContactUsPage.ts        # contact form, file upload, confirm dialog
-│   └── HomePage.ts             # recommended items carousel
+│   ├── HomePage.ts             # recommended items carousel
+│   └── TestCasesPage.ts        # the site's list of test cases (expandable)
 ├── tests/
 │   ├── api/                    # browserless, runs in the `api` project
 │   ├── auth/
 │   ├── products/
 │   ├── cart/
 │   ├── checkout/
-│   └── contact/
+│   ├── contact/
+│   └── navigation/
 ├── allurerc.mjs                # Allure report name, grouping and history
 ├── eslint.config.mjs
 ├── Dockerfile                  # run the suite in the same Playwright image CI uses
@@ -129,30 +131,31 @@ Specs marked 🔥 are part of the `@smoke` set; every spec is part of `@regressi
 
 ### UI (Chromium, Firefox, WebKit)
 
-| Suite        | Spec              | Scenario                                         | Assertions                                                                       |
-| ------------ | ----------------- | ------------------------------------------------ | -------------------------------------------------------------------------------- |
-| **Auth**     | `auth-001`        | Register a new user through the UI               | "Enter Account Information" form visible; `Account Created!` shown               |
-|              | `auth-002` 🔥     | Log in with valid credentials                    | "Logged in as" shows the user's name                                             |
-|              | `auth-003`        | Log in with invalid credentials                  | Error `Your email or password is incorrect!` shown                               |
-|              | `auth-004`        | Log out                                          | Back on `/login`; "Logged in as" and Logout gone; Signup / Login link visible    |
-|              | `auth-005`        | Sign up with an email that already exists        | Error `Email Address already exist!` shown; account form not opened              |
-| **Products** | `products-001` 🔥 | View all products                                | Product grid not empty; first card shows image, name, price and Add to cart      |
-|              | `products-002`    | View product details                             | `Blue Top`, `Category: Women > Tops`, `Rs. 500`, `Availability: In Stock`        |
-|              | `products-003`    | Search for a product                             | Searching `shirt` returns results containing "shirt"                             |
-|              | `products-004`    | Filter products by brand                         | `Brand - Polo Products` title; product count matches the sidebar count           |
-|              | `products-005`    | Filter products by category                      | `Women - Dress Products` title; products listed with Add to cart                 |
-|              | `products-006`    | Submit a review on the product details page      | `Thank you for your review.` shown; review form cleared afterwards               |
-| **Cart**     | `cart-001` 🔥     | Add a product to the cart                        | "Added!" modal visible                                                           |
-|              | `cart-002`        | View the cart                                    | Empty-cart message hidden; row of the added product visible                      |
-|              | `cart-003`        | Set quantity on the product page and add to cart | Cart row shows the selected quantity                                             |
-|              | `cart-004`        | Remove a product from the cart                   | Product row removed; empty-cart message shown                                    |
-|              | `cart-005`        | Add a product from the Recommended items         | Product row of the recommended product visible in the cart                       |
-| **Checkout** | `checkout-001`    | Proceed to checkout                              | URL `/checkout`; Address Details, Review Your Order and delivery address visible |
-|              | `checkout-002` 🔥 | Place an order and pay                           | URL `/payment_done/...`; `Order Placed!` shown                                   |
-|              | `checkout-003`    | Order confirmation page                          | `Order Placed!`, confirmation message, Download Invoice and Continue visible     |
-|              | `checkout-004`    | Download the invoice after placing an order      | `invoice.txt` downloaded; contains the user's full name and the order amount     |
-| **Contact**  | `contact-001`     | Submit the contact form with a file attached     | Confirm dialog accepted; success message and Home button shown                   |
-|              | `contact-002`     | Subscribe to the newsletter from the footer      | `You have been successfully subscribed!` shown                                   |
+| Suite          | Spec              | Scenario                                         | Assertions                                                                        |
+| -------------- | ----------------- | ------------------------------------------------ | --------------------------------------------------------------------------------- |
+| **Auth**       | `auth-001`        | Register a new user through the UI               | "Enter Account Information" form visible; `Account Created!` shown                |
+|                | `auth-002` 🔥     | Log in with valid credentials                    | "Logged in as" shows the user's name                                              |
+|                | `auth-003`        | Log in with invalid credentials                  | Error `Your email or password is incorrect!` shown                                |
+|                | `auth-004`        | Log out                                          | Back on `/login`; "Logged in as" and Logout gone; Signup / Login link visible     |
+|                | `auth-005`        | Sign up with an email that already exists        | Error `Email Address already exist!` shown; account form not opened               |
+| **Products**   | `products-001` 🔥 | View all products                                | Product grid not empty; first card shows image, name, price and Add to cart       |
+|                | `products-002`    | View product details                             | `Blue Top`, `Category: Women > Tops`, `Rs. 500`, `Availability: In Stock`         |
+|                | `products-003`    | Search for a product                             | Searching `shirt` returns results containing "shirt"                              |
+|                | `products-004`    | Filter products by brand                         | `Brand - Polo Products` title; product count matches the sidebar count            |
+|                | `products-005`    | Filter products by category                      | `Women - Dress Products` title; products listed with Add to cart                  |
+|                | `products-006`    | Submit a review on the product details page      | `Thank you for your review.` shown; review form cleared afterwards                |
+| **Cart**       | `cart-001` 🔥     | Add a product to the cart                        | "Added!" modal visible                                                            |
+|                | `cart-002`        | View the cart                                    | Empty-cart message hidden; row of the added product visible                       |
+|                | `cart-003`        | Set quantity on the product page and add to cart | Cart row shows the selected quantity                                              |
+|                | `cart-004`        | Remove a product from the cart                   | Product row removed; empty-cart message shown                                     |
+|                | `cart-005`        | Add a product from the Recommended items         | Product row of the recommended product visible in the cart                        |
+| **Checkout**   | `checkout-001`    | Proceed to checkout                              | URL `/checkout`; Address Details, Review Your Order and delivery address visible  |
+|                | `checkout-002` 🔥 | Place an order and pay                           | URL `/payment_done/...`; `Order Placed!` shown                                    |
+|                | `checkout-003`    | Order confirmation page                          | `Order Placed!`, confirmation message, Download Invoice and Continue visible      |
+|                | `checkout-004`    | Download the invoice after placing an order      | `invoice.txt` downloaded; contains the user's full name and the order amount      |
+| **Contact**    | `contact-001`     | Submit the contact form with a file attached     | Confirm dialog accepted; success message and Home button shown                    |
+|                | `contact-002`     | Subscribe to the newsletter from the footer      | `You have been successfully subscribed!` shown                                    |
+| **Navigation** | `navigation-001`  | Open the Test Cases page and expand a test case  | `/test_cases` heading and test case list visible; first test case shows its steps |
 
 ### API (`api` project, no browser)
 
@@ -235,7 +238,7 @@ The workflow in [.github/workflows/playwright.yml](.github/workflows/playwright.
 - **Container**: jobs run in the official `mcr.microsoft.com/playwright` image, which already contains the browsers and their system dependencies. Its tag must match the `@playwright/test` version in `package-lock.json`.
 - **Install job**: runs `npm ci` once and caches `node_modules` (keyed on `package-lock.json`). The other jobs only restore that cache.
 - **Quality job**: Prettier check, ESLint and `tsc --noEmit`. The test jobs only start if it passes.
-- **Matrix**: one job per suite (`api`, `auth`, `cart`, `checkout`, `contact`, `products`), filtered by the tag above, with 2 workers. At most 2 suites run at the same time (`max-parallel: 2`), because the site answers "queue full" (503) when too many sessions hit it at once. UI suites run on all three browsers. `fail-fast` is off, so one failing suite doesn't cancel the others.
+- **Matrix**: one job per suite (`api`, `auth`, `cart`, `checkout`, `contact`, `navigation`, `products`), filtered by the tag above, with 2 workers. At most 2 suites run at the same time (`max-parallel: 2`), because the site answers "queue full" (503) when too many sessions hit it at once. UI suites run on all three browsers. `fail-fast` is off, so one failing suite doesn't cancel the others.
 - **Reports**: each job uploads its Playwright HTML report as `playwright-report-<suite>` (kept for 30 days) and its raw Allure results as `allure-results-<suite>`.
 - **Allure on GitHub Pages**: on every run on `main`/`master` (pushes, nightly and manual runs; not pull requests), the `allure-report` job merges the results of all suites into one Allure report, and `deploy-report` publishes it to [GitHub Pages](https://tutaabsoluta.github.io/playwright-ts-ui-framework/). It runs even when tests fail. The Allure history is kept in the Actions cache, so the report shows trends, retries and flaky tests across runs. Failed tests include a screenshot, a video and, on retries, the Playwright trace.
 
@@ -248,4 +251,4 @@ On CI the config enables `forbidOnly`, 2 retries, and traces on the first retry.
 ## Roadmap
 
 - Upgrade to Playwright ≥ 1.62 (CI image tag included) to use the latest `allure-playwright`.
-- More flows from the site's own list of 26 test cases ([/test_cases](https://automationexercise.com/test_cases)): register while checking out (14, 15), search and verify the cart after login (20), the Test Cases page (7), and scroll up/down (25, 26).
+- More flows from the site's own list of 26 test cases ([/test_cases](https://automationexercise.com/test_cases)): register while checking out (14, 15), search and verify the cart after login (20), and scroll up/down (25, 26).
