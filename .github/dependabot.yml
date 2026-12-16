@@ -13,6 +13,9 @@ updates:
       - dependency-name: '@playwright/test'
       # Pinned: newer versions require a newer Playwright
       - dependency-name: allure-playwright
+      # typescript-eslint doesn't support TypeScript 7 yet (npm ci fails on the peer dependency); minor/patch are fine
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
     open-pull-requests-limit: 5
 
   - package-ecosystem: github-actions
