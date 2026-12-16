@@ -16,16 +16,20 @@ export class OrderPlacedPage extends BasePage {
         this.continueButton = page.locator('[data-qa="continue-button"]');
     }
 
-    /** Clicks "Download Invoice" and returns the downloaded file's name and text. */
-    async downloadInvoice(): Promise<{ fileName: string; content: string }> {
-        const downloadPromise = this.page.waitForEvent('download');
-        await this.downloadInvoiceLink.click();
-        const download = await downloadPromise;
+    /**
+     * Requests the invoice with the page's session and returns what the server sends.
+     * Clicking the link and waiting for the 'download' event is unreliable on WebKit/Linux:
+     * it renders the attachment inline instead of downloading it, so no download event fires.
+     */
+    async fetchInvoice(): Promise<{ status: number; disposition: string; content: string }> {
+        const href = await this.downloadInvoiceLink.getAttribute('href');
+        if (!href) throw new Error('The Download Invoice link has no href');
 
-        const stream = await download.createReadStream();
-        const chunks: Buffer[] = [];
-        for await (const chunk of stream) chunks.push(chunk as Buffer);
-
-        return { fileName: download.suggestedFilename(), content: Buffer.concat(chunks).toString('utf8') };
+        const response = await this.page.request.get(href);
+        return {
+            status: response.status(),
+            disposition: response.headers()['content-disposition'] ?? '',
+            content: await response.text(),
+        };
     }
 }

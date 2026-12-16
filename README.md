@@ -131,33 +131,33 @@ Specs marked 🔥 are part of the `@smoke` set; every spec is part of `@regressi
 
 ### UI (Chromium, Firefox, WebKit)
 
-| Suite          | Spec              | Scenario                                         | Assertions                                                                            |
-| -------------- | ----------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------- |
-| **Auth**       | `auth-001`        | Register a new user through the UI               | "Enter Account Information" form visible; `Account Created!` shown                    |
-|                | `auth-002` 🔥     | Log in with valid credentials                    | "Logged in as" shows the user's name                                                  |
-|                | `auth-003`        | Log in with invalid credentials                  | Error `Your email or password is incorrect!` shown                                    |
-|                | `auth-004`        | Log out                                          | Back on `/login`; "Logged in as" and Logout gone; Signup / Login link visible         |
-|                | `auth-005`        | Sign up with an email that already exists        | Error `Email Address already exist!` shown; account form not opened                   |
-| **Products**   | `products-001` 🔥 | View all products                                | Product grid not empty; first card shows image, name, price and Add to cart           |
-|                | `products-002`    | View product details                             | `Blue Top`, `Category: Women > Tops`, `Rs. 500`, `Availability: In Stock`             |
-|                | `products-003`    | Search for a product                             | Searching `shirt` returns results containing "shirt"                                  |
-|                | `products-004`    | Filter products by brand                         | `Brand - Polo Products` title; product count matches the sidebar count                |
-|                | `products-005`    | Filter products by category                      | `Women - Dress Products` title; products listed with Add to cart                      |
-|                | `products-006`    | Submit a review on the product details page      | `Thank you for your review.` shown; review form cleared afterwards                    |
-| **Cart**       | `cart-001` 🔥     | Add a product to the cart                        | "Added!" modal visible                                                                |
-|                | `cart-002`        | View the cart                                    | Empty-cart message hidden; row of the added product visible                           |
-|                | `cart-003`        | Set quantity on the product page and add to cart | Cart row shows the selected quantity                                                  |
-|                | `cart-004`        | Remove a product from the cart                   | Product row removed; empty-cart message shown                                         |
-|                | `cart-005`        | Add a product from the Recommended items         | Product row of the recommended product visible in the cart                            |
-| **Checkout**   | `checkout-001`    | Proceed to checkout                              | URL `/checkout`; Address Details, Review Your Order and delivery address visible      |
-|                | `checkout-002` 🔥 | Place an order and pay                           | URL `/payment_done/...`; `Order Placed!` shown                                        |
-|                | `checkout-003`    | Order confirmation page                          | `Order Placed!`, confirmation message, Download Invoice and Continue visible          |
-|                | `checkout-004`    | Download the invoice after placing an order      | `invoice.txt` downloaded; contains the user's full name and the order amount          |
-| **Contact**    | `contact-001`     | Submit the contact form with a file attached     | Confirm dialog accepted; success message and Home button shown                        |
-|                | `contact-002`     | Subscribe to the newsletter from the footer      | `You have been successfully subscribed!` shown                                        |
-| **Navigation** | `navigation-001`  | Open the Test Cases page and expand a test case  | `/test_cases` heading and test case list visible; first test case shows its steps     |
-|                | `navigation-002`  | Scroll up with the arrow button                  | Subscription visible at the bottom; after the arrow, the hero heading is back in view |
-|                | `navigation-003`  | Scroll up without the arrow button               | After pressing Home, the hero heading is back in view                                 |
+| Suite          | Spec              | Scenario                                         | Assertions                                                                                               |
+| -------------- | ----------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| **Auth**       | `auth-001`        | Register a new user through the UI               | "Enter Account Information" form visible; `Account Created!` shown                                       |
+|                | `auth-002` 🔥     | Log in with valid credentials                    | "Logged in as" shows the user's name                                                                     |
+|                | `auth-003`        | Log in with invalid credentials                  | Error `Your email or password is incorrect!` shown                                                       |
+|                | `auth-004`        | Log out                                          | Back on `/login`; "Logged in as" and Logout gone; Signup / Login link visible                            |
+|                | `auth-005`        | Sign up with an email that already exists        | Error `Email Address already exist!` shown; account form not opened                                      |
+| **Products**   | `products-001` 🔥 | View all products                                | Product grid not empty; first card shows image, name, price and Add to cart                              |
+|                | `products-002`    | View product details                             | `Blue Top`, `Category: Women > Tops`, `Rs. 500`, `Availability: In Stock`                                |
+|                | `products-003`    | Search for a product                             | Searching `shirt` returns results containing "shirt"                                                     |
+|                | `products-004`    | Filter products by brand                         | `Brand - Polo Products` title; product count matches the sidebar count                                   |
+|                | `products-005`    | Filter products by category                      | `Women - Dress Products` title; products listed with Add to cart                                         |
+|                | `products-006`    | Submit a review on the product details page      | `Thank you for your review.` shown; review form cleared afterwards                                       |
+| **Cart**       | `cart-001` 🔥     | Add a product to the cart                        | "Added!" modal visible                                                                                   |
+|                | `cart-002`        | View the cart                                    | Empty-cart message hidden; row of the added product visible                                              |
+|                | `cart-003`        | Set quantity on the product page and add to cart | Cart row shows the selected quantity                                                                     |
+|                | `cart-004`        | Remove a product from the cart                   | Product row removed; empty-cart message shown                                                            |
+|                | `cart-005`        | Add a product from the Recommended items         | Product row of the recommended product visible in the cart                                               |
+| **Checkout**   | `checkout-001`    | Proceed to checkout                              | URL `/checkout`; Address Details, Review Your Order and delivery address visible                         |
+|                | `checkout-002` 🔥 | Place an order and pay                           | URL `/payment_done/...`; `Order Placed!` shown                                                           |
+|                | `checkout-003`    | Order confirmation page                          | `Order Placed!`, confirmation message, Download Invoice and Continue visible                             |
+|                | `checkout-004`    | Get the invoice after placing an order           | Invoice served as `attachment; filename=invoice.txt`; contains the user's full name and the order amount |
+| **Contact**    | `contact-001`     | Submit the contact form with a file attached     | Confirm dialog accepted; success message and Home button shown                                           |
+|                | `contact-002`     | Subscribe to the newsletter from the footer      | `You have been successfully subscribed!` shown                                                           |
+| **Navigation** | `navigation-001`  | Open the Test Cases page and expand a test case  | `/test_cases` heading and test case list visible; first test case shows its steps                        |
+|                | `navigation-002`  | Scroll up with the arrow button                  | Subscription visible at the bottom; after the arrow, the hero heading is back in view                    |
+|                | `navigation-003`  | Scroll up without the arrow button               | After pressing Home, the hero heading is back in view                                                    |
 
 ### API (`api` project, no browser)
 
