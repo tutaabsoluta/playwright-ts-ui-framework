@@ -149,6 +149,7 @@ Specs marked 🔥 are part of the `@smoke` set; every spec is part of `@regressi
 |                | `cart-003`        | Set quantity on the product page and add to cart | Cart row shows the selected quantity                                                                     |
 |                | `cart-004`        | Remove a product from the cart                   | Product row removed; empty-cart message shown                                                            |
 |                | `cart-005`        | Add a product from the Recommended items         | Product row of the recommended product visible in the cart                                               |
+|                | `cart-006`        | Search, add to the cart as a guest, log in       | The same products are still in the cart after logging in                                                 |
 | **Checkout**   | `checkout-001`    | Proceed to checkout                              | URL `/checkout`; Address Details, Review Your Order and delivery address visible                         |
 |                | `checkout-002` 🔥 | Place an order and pay                           | URL `/payment_done/...`; `Order Placed!` shown                                                           |
 |                | `checkout-003`    | Order confirmation page                          | `Order Placed!`, confirmation message, Download Invoice and Continue visible                             |
@@ -253,4 +254,4 @@ On CI the config enables `forbidOnly`, 2 retries, and traces on the first retry.
 ## Roadmap
 
 - Upgrade to Playwright ≥ 1.62 (CI image tag included) to use the latest `allure-playwright`.
-- More flows from the site's own list of 26 test cases ([/test_cases](https://automationexercise.com/test_cases)): register while checking out (14, 15), search and verify the cart after login (20).
+- More flows from the site's own list of 26 test cases ([/test_cases](https://automationexercise.com/test_cases)): register while checking out (14, 15).
