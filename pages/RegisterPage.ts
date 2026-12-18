@@ -1,5 +1,6 @@
 import { Locator, Page } from '@playwright/test';
 import { BasePage } from './BasePage';
+import { User } from '../types/User';
 
 export class RegisterPage extends BasePage {
     public readonly signupNameTextbox: Locator;
@@ -27,6 +28,7 @@ export class RegisterPage extends BasePage {
 
     public readonly createAccountButton: Locator;
     public readonly accountCreatedHeader: Locator;
+    public readonly continueButton: Locator;
 
     constructor(page: Page) {
         super(page);
@@ -56,6 +58,7 @@ export class RegisterPage extends BasePage {
 
         this.createAccountButton = page.locator('[data-qa="create-account"]');
         this.accountCreatedHeader = page.locator('[data-qa="account-created"]');
+        this.continueButton = page.locator('[data-qa="continue-button"]');
     }
 
     async fillSignUpName(name: string) {
@@ -107,6 +110,23 @@ export class RegisterPage extends BasePage {
 
     async selectCountry(country: string) {
         await this.countrySelect.selectOption(country);
+    }
+
+    /** Fills the whole "Enter Account Information" form (title, password, birth date, name, address, country). */
+    async fillAccountInformation(user: User) {
+        await this.selectTitle();
+        await this.fillPassword(user.password);
+        await this.selectBirthDate(user.birth_date, user.birth_month, user.birth_year);
+        await this.fillFullName(user.firstname, user.lastname);
+        await this.fillAddressInformation(
+            user.company,
+            user.address1,
+            user.state,
+            user.city,
+            user.zipcode,
+            user.mobile_number,
+        );
+        await this.selectCountry(user.country);
     }
 
     async clickCreateAccount() {

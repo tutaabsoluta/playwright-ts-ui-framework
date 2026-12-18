@@ -17,22 +17,8 @@ test.describe('User registration', { tag: '@regression' }, () => {
         // Verify account information form
         await expect(registerPage.signUpPageHeader).toBeVisible();
 
-        // Complete account information
-        await registerPage.selectTitle();
-        await registerPage.fillPassword(newUser.password);
-        await registerPage.selectBirthDate(newUser.birth_date, newUser.birth_month, newUser.birth_year);
-
-        // Address information
-        await registerPage.fillFullName(newUser.firstname, newUser.lastname);
-        await registerPage.fillAddressInformation(
-            newUser.company,
-            newUser.address1,
-            newUser.state,
-            newUser.city,
-            newUser.zipcode,
-            newUser.mobile_number,
-        );
-        await registerPage.selectCountry(newUser.country);
+        // Complete account and address information
+        await registerPage.fillAccountInformation(newUser);
 
         // Submit registration
         await registerPage.clickCreateAccount();
