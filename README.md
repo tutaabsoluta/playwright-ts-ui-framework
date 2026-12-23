@@ -256,3 +256,4 @@ On CI the config enables `forbidOnly`, 2 retries, and traces on the first retry.
 - Upgrade to Playwright ≥ 1.62 (CI image tag included) to use the latest `allure-playwright`.
 - More flows from the site's own list of 26 test cases ([/test_cases](https://automationexercise.com/test_cases)): register while checking out (14, 15).
 - Add a pre-commit hook (Prettier + ESLint on staged files) so formatting issues are caught before CI.
+- Add `@smoke` / `@regression` tags and a fast smoke job for pull requests.
