@@ -2,7 +2,7 @@
   "name": "playwright-ts-ui-framework",
   "version": "1.0.0",
   "description": "End-to-end UI automation framework built with Playwright and TypeScript using Page Object Model, fixtures, reusable utilities, Docker, and CI/CD integration through GitHub Actions.",
-  "main": "index.js",
+  "private": true,
   "scripts": {
     "test": "playwright test --project=chromium",
     "test:all": "playwright test",
